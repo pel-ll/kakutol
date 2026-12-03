@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indeks Harga – Belajar Ekonomi SMA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4fbfb;--card:#fff;--ink:#12303a;--mute:#4f6b73;--teal:#0b8793;--teal2:#d9f1f2;--sun:#ffc93c;--coral:#ff7a5c;--line:#cfe5e7;--ok:#168a4a;--bad:#c93a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1d22;--card:#14292f;--ink:#e8f4f5;--mute:#9bb7bd;--teal:#3cc3cf;--teal2:#16363d;--sun:#ffd25a;--coral:#ff8f75;--line:#244650;--ok:#4cd283;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1d22;--card:#14292f;--ink:#e8f4f5;--mute:#9bb7bd;--teal:#3cc3cf;--teal2:#16363d;--sun:#ffd25a;--coral:#ff8f75;--line:#244650;--ok:#4cd283;--bad:#ff7b7b;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:600}
+main,header,footer{max-width:900px;margin:0 auto;padding:0 20px}
+section{margin:56px 0}
+a{color:var(--teal)}
+.hero{padding-top:36px}
+.hero p{max-width:60ch;color:var(--mute)}
+.live{background:var(--teal);color:#fff;border-radius:28px 28px 28px 6px;padding:24px;margin-top:24px}
+.live .big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1}
+.live label{color:#fff}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit}
+.tab,.opt,.btn{cursor:pointer;border:2px solid var(--teal);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+.tab[aria-selected="true"],.btn{background:var(--teal);color:#fff}
+.btn:hover,.tab:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.panel[hidden]{display:none}
+.formula{background:var(--teal2);border-left:6px solid var(--sun);border-radius:10px;padding:12px 16px;margin:12px 0;font-weight:800;overflow-x:auto;white-space:nowrap}
+.note{color:var(--mute);font-size:.95rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:var(--teal);color:#fff;padding:8px;font-weight:700}
+td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+td input{width:100%;min-width:72px}
+input[type=number],input[type=text]{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.res div{background:var(--teal2);border-radius:14px;padding:12px 16px}
+.res b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.9rem;line-height:1.1}
+.q{margin:18px 0}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opt{border-radius:12px;text-align:left}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{margin-top:6px;color:var(--mute);font-size:.95rem}
+.score{font-family:"Baloo 2",sans-serif;font-size:1.5rem;font-weight:800;color:var(--coral)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Indeks Harga</h1>
+  <p>Belajar ekonomi SMA dengan cara dicoba langsung. Ubah angkanya, lihat hasilnya, lalu uji pemahamanmu lewat kuis.</p>
+  <div class="live" aria-live="polite">
+    <h3>Coba dulu: harga naik berapa persen?</h3>
+    <div class="row">
+      <label>Harga tahun dasar (Rp)<input id="h0" type="number" value="10000" min="1" inputmode="numeric"></label>
+      <label>Harga tahun ini (Rp)<input id="hn" type="number" value="14000" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="big" id="hbig">140</div>
+    <div id="hsub"></div>
+  </div>
+</header>
+
+<main>
+<section id="materi">
+  <h2>Materi singkat</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="p1">Pengertian</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p2">Jenis dan rumus</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p3">IHK dan inflasi</button>
+  </div>
+  <div class="card panel" id="p1">
+    <p>Indeks harga adalah angka perbandingan antara harga pada suatu waktu dengan harga pada <b>tahun dasar</b>, dinyatakan dalam persen. Nilai indeks tahun dasar selalu <b>100</b>.</p>
+    <p>Kegunaannya: mengukur inflasi, melihat perubahan daya beli, menyesuaikan upah, dan mengubah data nominal menjadi data riil.</p>
+  </div>
+  <div class="card panel" id="p2" hidden>
+    <h3>Indeks tunggal (satu barang)</h3>
+    <div class="formula">IH = (Pn ÷ P₀) × 100</div>
+    <h3>Gabungan tidak tertimbang</h3>
+    <div class="formula">Agregatif sederhana: IH = (ΣPn ÷ ΣP₀) × 100</div>
+    <div class="formula">Rata-rata harga relatif: IH = (1/n) × Σ(Pn ÷ P₀ × 100)</div>
+    <h3>Gabungan tertimbang</h3>
+    <div class="formula">Laspeyres: IH = (ΣPn·Q₀ ÷ ΣP₀·Q₀) × 100</div>
+    <div class="formula">Paasche: IH = (ΣPn·Qn ÷ ΣP₀·Qn) × 100</div>
+    <p class="note">Laspeyres memakai jumlah barang tahun dasar (Q₀). Paasche memakai jumlah barang tahun berjalan (Qn). Biasanya Laspeyres sedikit lebih besar, tetapi itu kecenderungan, bukan aturan pasti.</p>
+  </div>
+  <div class="card panel" id="p3" hidden>
+    <p><b>IHK (Indeks Harga Konsumen)</b> mengukur perubahan harga barang dan jasa yang dikonsumsi rumah tangga. Di Indonesia, IHK dihitung oleh Badan Pusat Statistik (BPS).</p>
+    <div class="formula">Inflasi = (IHKt − IHKt-1) ÷ IHKt-1 × 100%</div>
+    <p>IHK adalah angka indeksnya, sedangkan inflasi adalah persentase perubahan IHK. Selain IHK ada IHPB (harga grosir) dan deflator PDB (harga seluruh ekonomi).</p>
+  </div>
+</section>
+
+<section id="kalkulator">
+  <h2>Kalkulator Laspeyres dan Paasche</h2>
+  <p class="note">Isi harga dan jumlah barang. Baris kosong diabaikan. Data awal diambil dari soal cerita jajan di koperasi sekolah.</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Barang</th><th>P₀</th><th>Q₀</th><th>Pn</th><th>Qn</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="res" aria-live="polite">
+      <div>Laspeyres<b id="rl">–</b></div>
+      <div>Paasche<b id="rp">–</b></div>
+      <div>Harga naik sekitar<b id="rk">–</b></div>
+    </div>
+    <p class="note" id="rs"></p>
+  </div>
+</section>
+
+<section id="inflasi">
+  <h2>Kalkulator inflasi</h2>
+  <div class="card">
+    <div class="row">
+      <label>IHK sebelumnya<input id="i0" type="number" value="105" step="0.01"></label>
+      <label>IHK sekarang<input id="i1" type="number" value="108" step="0.01"></label>
+    </div>
+    <div class="res" aria-live="polite"><div id="ir">Inflasi<b>–</b></div></div>
+  </div>
+</section>
+
+<section id="proyeksi">
+  <h2>IHK tahun depan dan tahun lalu</h2>
+  <p class="note">Isi IHK sekarang dan inflasi. Untuk deflasi, isi inflasi dengan angka negatif. Hasil tahun depan hanya perkiraan.</p>
+  <div class="card">
+    <div class="row">
+      <label>IHK sekarang<input id="k0" type="number" value="108" step="0.01"></label>
+      <label>Inflasi (%)<input id="kr" type="number" value="3" step="0.01"></label>
+    </div>
+    <div class="res" aria-live="polite">
+      <div>IHK tahun depan<b id="kn">–</b></div>
+      <div>IHK tahun lalu<b id="kl">–</b></div>
+    </div>
+    <p class="note" id="kt"></p>
+  </div>
+</section>
+
+<section id="kuis">
+  <h2>Kuis</h2>
+  <div class="card" id="quiz"></div>
+  <p class="score" id="sc" aria-live="polite"></p>
+  <button class="btn" id="rst">Ulangi kuis</button>
+</section>
+</main>
+<footer><p class="note">Dibuat Claude-chan untuk belajar Ekonomi SMA. Hasil perhitungan dibulatkan 2 angka di belakang koma.</p></footer>
+
+<script>
+const f=(n,d=2)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+
+// Hero
+function hero(){const a=+$('h0').value,b=+$('hn').value;
+  if(!(a>0)){$('hbig').textContent='–';$('hsub').textContent='Harga tahun dasar harus lebih dari 0.';return}
+  const ih=b/a*100,d=ih-100;
+  $('hbig').textContent=f(ih,ih%1?2:0);
+  $('hsub').textContent=d>0?`Harga naik ${f(d)}% dibanding tahun dasar.`:d<0?`Harga turun ${f(-d)}% dibanding tahun dasar.`:'Harga sama dengan tahun dasar.';}
+['h0','hn'].forEach(i=>$(i).addEventListener('input',hero));hero();
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t.dataset.p);}));
+
+// Laspeyres & Paasche
+const data=[['A',2000,12,2500,10],['B',5000,10,6000,8],['C','','','','']];
+$('tb').innerHTML=data.map((r,i)=>`<tr><td><input type="text" value="${r[0]}" aria-label="Nama barang ${i+1}"></td>`+
+  ['P₀','Q₀','Pn','Qn'].map((h,j)=>`<td><input type="number" min="0" value="${r[j+1]}" aria-label="${h} barang ${i+1}"></td>`).join('')+'</tr>').join('');
+function calc(){
+  let a=0,b=0,c=0,d=0,n=0;
+  document.querySelectorAll('#tb tr').forEach(tr=>{
+    const v=[...tr.querySelectorAll('input')].slice(1).map(x=>+x.value);
+    if(v.every(x=>x>0)){const[p0,q0,pn,qn]=v;a+=pn*q0;b+=p0*q0;c+=pn*qn;d+=p0*qn;n++}});
+  if(!n){['rl','rp','rk'].forEach(i=>$(i).textContent='–');$('rs').textContent='Isi minimal satu baris dengan angka lebih dari 0.';return}
+  const L=a/b*100,P=c/d*100;
+  $('rl').textContent=f(L);$('rp').textContent=f(P);
+  $('rk').textContent=f(L-100,1)+'%';
+  $('rs').textContent=`Laspeyres: ${f(a,0)} ÷ ${f(b,0)} × 100. Paasche: ${f(c,0)} ÷ ${f(d,0)} × 100. Persentase kenaikan memakai Laspeyres.`;}
+$('tb').addEventListener('input',calc);calc();
+
+// Inflasi
+function infl(){const a=+$('i0').value,b=+$('i1').value;
+  $('ir').innerHTML=a>0?`${b>=a?'Inflasi':'Deflasi'}<b>${f(Math.abs((b-a)/a*100))}%</b>`:'Inflasi<b>–</b>';}
+['i0','i1'].forEach(i=>$(i).addEventListener('input',infl));infl();
+
+// Proyeksi IHK
+function proy(){const x=+$('k0').value,r=+$('kr').value/100,g=1+r;
+  if(!(x>0)||!(g>0)){$('kn').textContent='–';$('kl').textContent='–';$('kt').textContent='Isi IHK lebih dari 0 dan inflasi lebih dari −100%.';return}
+  $('kn').textContent=f(x*g);$('kl').textContent=f(x/g);
+  $('kt').textContent=`Tahun depan: ${f(x,2)} × ${f(g,4)}. Tahun lalu: ${f(x,2)} ÷ ${f(g,4)}.`;}
+['k0','kr'].forEach(i=>$(i).addEventListener('input',proy));proy();
+
+// Kuis
+const Q=[
+ ['Berapa nilai indeks pada tahun dasar?',['0','1','100','1.000'],2,'Tahun dasar selalu bernilai 100.'],
+ ['Harga beras Rp10.000 (tahun dasar) menjadi Rp14.000. Berapa indeks harganya?',['40','104','140','1,4'],2,'14.000 ÷ 10.000 × 100 = 140.'],
+ ['Indeks Laspeyres memakai bobot jumlah barang pada…',['tahun dasar','tahun berjalan','rata-rata dua tahun','tidak memakai bobot'],0,'Laspeyres memakai Q₀, yaitu jumlah tahun dasar.'],
+ ['IHK naik dari 105 menjadi 108. Berapa inflasinya?',['3%','2,86%','5%','3,2%'],1,'(108 − 105) ÷ 105 × 100% ≈ 2,86%.'],
+ ['Lembaga yang menghitung IHK di Indonesia adalah…',['Bank Indonesia','Kementerian Keuangan','BPS','OJK'],2,'IHK dihitung oleh Badan Pusat Statistik (BPS).']];
+let score=0,done=0;
+function render(){score=0;done=0;$('sc').textContent='';
+  $('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">`+
+    q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')+`</div><div class="why" id="w${i}"></div></div>`).join('');}
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;
+  const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===q[2])x.classList.add('ok')});
+  if(o===q[2])score++;else b.classList.add('bad');
+  $('w'+i).textContent=(o===q[2]?'Benar! ':'Belum tepat. ')+q[3];
+  if(++done===Q.length)$('sc').textContent=`Skormu ${score} dari ${Q.length}. ${score===Q.length?'Sempurna!':score>=3?'Bagus, tinggal sedikit lagi.':'Baca materinya lagi, lalu coba ulang.'}`;});
+$('rst').addEventListener('click',render);render();
+</script>
+</body>
+</html>
